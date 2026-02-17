@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بيتزا ريحان | Raihan Pizza</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Cairo', sans-serif;
+            /*margin: 0;
+            padding: 0;*/
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #d4200c;
+            --primary-dark: #a81809;
+            --secondary: #f5a623;
+            --dark: #1a1a2e;
+            --green: #2d6a4f;
+            --bg-light: #fdf6f0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-light);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        /* Hero */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.92) 0%, rgba(168, 24, 9, 0.85) 100%),
+                url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1920&q=80') center/cover no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-badge {
+            background: linear-gradient(135deg, var(--secondary), #e8941e);
+            animation: pulse-badge 2s infinite;
+        }
+
+        @keyframes pulse-badge {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.05)
+            }
+        }
+
+        /* Floating Pizza Animation */
+        .float-pizza {
+            animation: floatPizza 6s ease-in-out infinite;
+        }
+
+        @keyframes floatPizza {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            25% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+
+            75% {
+                transform: translateY(10px) rotate(-3deg);
+            }
+        }
+
+        /* Navbar */
+        .navbar {
+            transition: all 0.4s ease;
+            backdrop-filter: blur(20px);
+        }
+
+        .navbar.scrolled {
+            background: rgba(26, 26, 46, 0.97) !important;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: var(--secondary);
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Cards */
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(212, 32, 12, 0.15);
+        }
+
+        .product-card .card-img {
+            transition: transform 0.5s;
+            overflow: hidden;
+        }
+
+        .product-card:hover .card-img img {
+            transform: scale(1.1);
+        }
+
+        /* Category Tabs */
+        .cat-tab {
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .cat-tab:hover,
+        .cat-tab.active {
+            background: var(--primary) !important;
+            color: white !important;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Cart Badge */
+        .cart-badge {
+            animation: bounce-badge 0.5s;
+            background: var(--secondary);
+        }
+
+        @keyframes bounce-badge {
+            0% {
+                transform: scale(0)
+            }
+
+            50% {
+                transform: scale(1.3)
+            }
+
+            100% {
+                transform: scale(1)
+            }
+        }
+
+        /* Slider */
+        .slider-container {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            gap: 1.5rem;
+        }
+
+        .slider-card {
+            min-width: calc(25% - 1.125rem);
+            flex-shrink: 0;
+        }
+
+        @media(max-width:1024px) {
+            .slider-card {
+                min-width: calc(33.333% - 1rem);
+            }
+        }
+
+        @media(max-width:768px) {
+            .slider-card {
+                min-width: calc(50% - 0.75rem);
+            }
+        }
+
+        @media(max-width:480px) {
+            .slider-card {
+                min-width: calc(100%);
+            }
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .slider-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .slider-btn.prev {
+            right: -10px;
+        }
+
+        .slider-btn.next {
+            left: -10px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalIn 0.4s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8)translateY(30px)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1)translateY(0)
+            }
+        }
+
+        /* Cart Drawer */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            left: -450px;
+            width: 420px;
+            max-width: 90vw;
+            height: 100vh;
+            background: white;
+            z-index: 1001;
+            transition: left 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 5px 0 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-drawer.open {
+            left: 0;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+            backdrop-filter: blur(2px);
+        }
+
+        .cart-overlay.show {
+            display: block;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--green);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 12px;
+            z-index: 2000;
+            transition: transform 0.4s;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            font-weight: 600;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Quantity Controls */
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: white;
+        }
+
+        .qty-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Section Title */
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        /* Input Styling */
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: 'Cairo';
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(212, 32, 12, 0.1);
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 999;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: pulse-whatsapp 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse-whatsapp {
+
+            0%,
+            100% {
+                box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4)
+            }
+
+            50% {
+                box-shadow: 0 6px 30px rgba(37, 211, 102, 0.7)
+            }
+        }
+
+        /* Stars */
+        .star {
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .star:hover,
+        .star.active {
+            color: var(--secondary) !important;
+        }
+
+        /* Scroll to top */
+        .scroll-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 999;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 32, 12, 0.3);
+            border: none;
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-3px);
+            background: var(--primary-dark);
+        }
+
+        /* Order Success Animation */
+        .checkmark {
+            animation: checkmark-draw 0.8s ease-in-out;
+        }
+
+        @keyframes checkmark-draw {
+            0% {
+                opacity: 0;
+                transform: scale(0)
+            }
+
+            50% {
+                transform: scale(1.2)
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 350px;
+            height: 100vh;
+            background: var(--dark);
+            z-index: 1002;
+            transition: right 0.4s;
+            padding: 2rem;
+        }
+
+        .mobile-menu.open {
+            right: 0;
+        }
+
+        /* Promo Banner */
+        .promo-banner {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            overflow: hidden;
+        }
+
+        .promo-text {
+            animation: scroll-promo 20s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes scroll-promo {
+            0% {
+                transform: translateX(-100%)
+            }
+
+            100% {
+                transform: translateX(100%)
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Promo Banner -->
+    <div class="promo-banner py-2 text-white text-center text-sm font-semibold">
+        <div class="promo-text">
+            🔥 عرض خاص! اطلب 2 بيتزا كبيرة واحصل على الثالثة مجاناً | التوصيل مجاني للطلبات فوق 200 جنيه 🍕
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar fixed top-0 w-full z-50 bg-transparent" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+            <div class="flex items-center justify-between h-20 py-4">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg">
+                        <span class="text-2xl">🍕</span>
+                    </div>
+                    <div>
+                        <h1 class="text-white font-black text-xl leading-tight">بيتزا ريحان</h1>
+                        <p class="text-yellow-400 text-xs font-semibold">Raihan Pizza</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="nav-link text-white hover:text-yellow-400 font-semibold">الرئيسية</a>
+                    <a href="#menu" class="nav-link text-white hover:text-yellow-400 font-semibold">المنيو</a>
+                    <a href="#offers" class="nav-link text-white hover:text-yellow-400 font-semibold">العروض</a>
+                    <a href="#about" class="nav-link text-white hover:text-yellow-400 font-semibold">عن ريحان</a>
+                    <a href="#contact" class="nav-link text-white hover:text-yellow-400 font-semibold">اتصل بنا</a>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-4">
+                    <!-- Cart -->
+                    <button onclick="toggleCart()" class="relative text-white hover:text-yellow-400 transition text-xl">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count"
+                            class="cart-badge absolute -top-2 -right-2 w-5 h-5 rounded-full text-xs text-white flex items-center justify-center font-bold hidden">0</span>
+                    </button>
+                    <!-- User -->
+                    <button onclick="openAuthModal()" class="text-white hover:text-yellow-400 transition text-xl"
+                        id="user-btn">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                    <!-- User Name (shown when logged in) -->
+                    <span id="user-name-display" class="text-yellow-400 text-sm font-bold hidden"></span>
+                    <!-- Mobile Toggle -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden text-white text-2xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <button onclick="toggleMobileMenu()" class="absolute top-4 left-4 text-white text-2xl"><i
+                class="fas fa-times"></i></button>
+        <div class="mt-16 flex flex-col gap-6">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="text-3xl">🍕</span>
+                <h2 class="text-white font-black text-xl">بيتزا ريحان</h2>
+            </div>
+            <a href="#home" onclick="toggleMobileMenu()"
+                class="text-white text-lg font-semibold hover:text-yellow-400 transition"><i
+                    class="fas fa-home ml-3"></i>الرئيسية</a>
+            <a href="#menu" onclick="toggleMobileMenu()"
+                class="text-white text-lg font-semibold hover:text-yellow-400 transition"><i
+                    class="fas fa-utensils ml-3"></i>المنيو</a>
+            <a href="#offers" onclick="toggleMobileMenu()"
+                class="text-white text-lg font-semibold hover:text-yellow-400 transition"><i
+                    class="fas fa-tags ml-3"></i>العروض</a>
+            <a href="#about" onclick="toggleMobileMenu()"
+                class="text-white text-lg font-semibold hover:text-yellow-400 transition"><i
+                    class="fas fa-info-circle ml-3"></i>عن ريحان</a>
+            <a href="#contact" onclick="toggleMobileMenu()"
+                class="text-white text-lg font-semibold hover:text-yellow-400 transition"><i
+                    class="fas fa-phone ml-3"></i>اتصل بنا</a>
+            <hr class="border-gray-600">
+            <button onclick="openAuthModal();toggleMobileMenu()"
+                class="text-white text-lg font-semibold hover:text-yellow-400 transition text-right"><i
+                    class="fas fa-sign-in-alt ml-3"></i>تسجيل الدخول</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="mobile-overlay" onclick="toggleMobileMenu()"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section relative">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 grid md:grid-cols-2 gap-12 items-center">
+            <div class="text-center md:text-right">
+                <div class="hero-badge inline-block px-5 py-2 rounded-full text-white text-sm font-bold mb-6 shadow-lg">
+                    🎉 أفضل بيتزا في المنصورة
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-7xl font-black text-white leading-tight mb-6">
+                    بيتزا <span class="text-yellow-400">ريحان</span>
+                    <br>
+                    <span class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-300">الطعم الأصلي</span>
+                </h1>
+                <p class="text-gray-300 text-lg mb-8 leading-relaxed max-w-lg">
+                    اكتشف أشهى أنواع البيتزا المصنوعة بأجود المكونات الطازجة. من عجينتنا الخاصة إلى صوصنا السري، كل قطعة
+                    حكاية!
+                </p>
+                <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                    <a href="#menu"
+                        class="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-full font-bold text-lg transition transform hover:scale-105 shadow-lg">
+                        <i class="fas fa-utensils ml-2"></i>اطلب الآن
+                    </a>
+                    <a href="#about"
+                        class="border-2 border-white text-white hover:bg-white hover:text-gray-900 px-8 py-4 rounded-full font-bold text-lg transition">
+                        اعرف أكتر
+                    </a>
+                </div>
+                <div class="flex gap-8 mt-10 justify-center md:justify-start">
+                    <div class="text-center">
+                        <div class="text-yellow-400 text-3xl font-black">+5000</div>
+                        <div class="text-gray-400 text-sm">عميل سعيد</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-yellow-400 text-3xl font-black">4.8⭐</div>
+                        <div class="text-gray-400 text-sm">تقييم العملاء</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-yellow-400 text-3xl font-black">30 د</div>
+                        <div class="text-gray-400 text-sm">توصيل سريع</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hidden md:flex justify-center">
+                <div class="float-pizza relative">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Pizza"
+                        class="rounded-full w-96 h-96 object-cover shadow-2xl border-8 border-yellow-400/30">
+                    <div
+                        class="absolute -top-4 -right-4 bg-yellow-400 text-gray-900 rounded-full w-24 h-24 flex flex-col items-center justify-center font-black shadow-xl">
+                        <span class="text-xs">يبدأ من</span>
+                        <span class="text-xl">45 ج</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Wave -->
+        <div class="absolute bottom-0 w-full">
+            <svg viewBox="0 0 1440 120" fill="none">
+                <path
+                    d="M0,96L80,85.3C160,75,320,53,480,53.3C640,53,800,75,960,80C1120,85,1280,75,1360,69.3L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"
+                    fill="#fdf6f0" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-20 bg-[var(--bg-light)]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="bg-white rounded-2xl p-6 text-center shadow-md hover:shadow-xl transition group">
+                <div
+                    class="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-red-100 transition text-3xl">
+                    🍕</div>
+                <h3 class="font-bold text-lg mb-1">مكونات طازجة</h3>
+                <p class="text-gray-500 text-sm">أجود أنواع الجبن والخضروات</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 text-center shadow-md hover:shadow-xl transition group">
+                <div
+                    class="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-green-100 transition text-3xl">
+                    🚚</div>
+                <h3 class="font-bold text-lg mb-1">توصيل سريع</h3>
+                <p class="text-gray-500 text-sm">نوصلك في أسرع وقت</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 text-center shadow-md hover:shadow-xl transition group">
+                <div
+                    class="w-16 h-16 bg-yellow-50 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-yellow-100 transition text-3xl">
+                    💰</div>
+                <h3 class="font-bold text-lg mb-1">أسعار مناسبة</h3>
+                <p class="text-gray-500 text-sm">أحلى طعم بأقل سعر</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 text-center shadow-md hover:shadow-xl transition group">
+                <div
+                    class="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-purple-100 transition text-3xl">
+                    ⭐</div>
+                <h3 class="font-bold text-lg mb-1">جودة عالية</h3>
+                <p class="text-gray-500 text-sm">معايير نظافة صارمة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-[var(--bg-light)]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+            <div class="text-center mb-12">
+                <h2 class="section-title text-4xl font-black text-gray-900 mb-4">🍕 المنيو</h2>
+                <p class="text-gray-500 text-lg mt-6">اختار من تشكيلتنا المتنوعة</p>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10" id="category-tabs"></div>
+
+            <!-- Products by Category (each with slider) -->
+            <div id="menu-sections"></div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section id="offers" class="py-20 bg-gradient-to-br from-red-600 to-red-800 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 right-10 text-9xl">🍕</div>
+            <div class="absolute bottom-10 left-10 text-9xl">🎉</div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 relative">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-black text-white mb-4">🔥 عروض ريحان</h2>
+                <p class="text-red-200 text-lg">عروض حصرية وتوفير أكبر</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div
+                    class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 text-center text-white border border-white/20 hover:bg-white/20 transition">
+                    <div class="text-5xl mb-4">🍕🍕</div>
+                    <h3 class="text-2xl font-black mb-2">عرض الثنائي</h3>
+                    <p class="text-red-200 mb-4">2 بيتزا كبيرة + مشروب</p>
+                    <div class="text-3xl font-black text-yellow-400 mb-4">199 ج</div>
+                    <span class="line-through text-red-300 text-lg">280 ج</span>
+                    <br>
+                    <button onclick="addOfferToCart('عرض الثنائي', 199)"
+                        class="mt-6 bg-yellow-400 text-gray-900 px-8 py-3 rounded-full font-bold hover:bg-yellow-300 transition">اطلب
+                        العرض</button>
+                </div>
+                <div
+                    class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 text-center text-white border-2 border-yellow-400 hover:bg-white/20 transition relative">
+                    <div
+                        class="absolute -top-4 left-1/2 -translate-x-1/2 bg-yellow-400 text-gray-900 px-4 py-1 rounded-full text-sm font-bold">
+                        الأكثر طلباً 🔥</div>
+                    <div class="text-5xl mb-4">🍕🍕🍕</div>
+                    <h3 class="text-2xl font-black mb-2">عرض العائلة</h3>
+                    <p class="text-red-200 mb-4">3 بيتزا كبيرة + 2 مشروب + سلطة</p>
+                    <div class="text-3xl font-black text-yellow-400 mb-4">299 ج</div>
+                    <span class="line-through text-red-300 text-lg">420 ج</span>
+                    <br>
+                    <button onclick="addOfferToCart('عرض العائلة', 299)"
+                        class="mt-6 bg-yellow-400 text-gray-900 px-8 py-3 rounded-full font-bold hover:bg-yellow-300 transition">اطلب
+                        العرض</button>
+                </div>
+                <div
+                    class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 text-center text-white border border-white/20 hover:bg-white/20 transition">
+                    <div class="text-5xl mb-4">🎉</div>
+                    <h3 class="text-2xl font-black mb-2">عرض الحفلات</h3>
+                    <p class="text-red-200 mb-4">5 بيتزا كبيرة + 4 مشروب + 2 سلطة</p>
+                    <div class="text-3xl font-black text-yellow-400 mb-4">449 ج</div>
+                    <span class="line-through text-red-300 text-lg">650 ج</span>
+                    <br>
+                    <button onclick="addOfferToCart('عرض الحفلات', 449)"
+                        class="mt-6 bg-yellow-400 text-gray-900 px-8 py-3 rounded-full font-bold hover:bg-yellow-300 transition">اطلب
+                        العرض</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 grid md:grid-cols-2 gap-12 items-center">
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600&q=80" alt="Our Kitchen"
+                    class="rounded-3xl shadow-2xl w-full h-96 object-cover">
+                <div class="absolute -bottom-6 -left-6 bg-red-600 text-white rounded-2xl p-6 shadow-xl">
+                    <div class="text-3xl font-black">+10</div>
+                    <div class="text-sm">سنوات خبرة</div>
+                </div>
+            </div>
+            <div>
+                <h2 class="section-title text-4xl font-black text-gray-900 mb-6">عن بيتزا ريحان</h2>
+                <p class="text-gray-600 text-lg leading-relaxed mb-6 mt-8">
+                    بيتزا ريحان هي واحدة من أشهر مطاعم البيتزا في المنصورة. نقدم أجود أنواع البيتزا المصنوعة من مكونات
+                    طازجة 100% مع عجينة خاصة محضرة يومياً وصوص طماطم طبيعي.
+                </p>
+                <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                    نحرص على تقديم تجربة مميزة لكل عميل من خلال الجودة العالية والنظافة والخدمة السريعة. مهمتنا إننا
+                    نوصلك أحلى بيتزا لحد باب بيتك!
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                        <span class="font-semibold">مكونات طازجة 100%</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                        <span class="font-semibold">عجينة طازجة يومياً</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                        <span class="font-semibold">صوص طماطم طبيعي</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                        <span class="font-semibold">توصيل لكل المناطق</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-[var(--bg-light)]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+            <div class="text-center mb-12">
+                <h2 class="section-title text-4xl font-black text-gray-900 mb-4">💬 آراء عملائنا</h2>
+                <p class="text-gray-500 text-lg mt-6">شوف الناس بتقول إيه عن ريحان</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-8 shadow-md hover:shadow-xl transition">
+                    <div class="flex text-yellow-400 text-lg mb-4">⭐⭐⭐⭐⭐</div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">"أحسن بيتزا أكلتها في حياتي! العجينة رائعة والجبنة
+                        كتير والتوصيل سريع جداً. شكراً ريحان!"</p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center font-bold text-red-600">
+                            أ</div>
+                        <div>
+                            <h4 class="font-bold">أحمد محمد</h4>
+                            <p class="text-gray-400 text-sm">المنصورة</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-md hover:shadow-xl transition">
+                    <div class="flex text-yellow-400 text-lg mb-4">⭐⭐⭐⭐⭐</div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">"كل مرة بطلب من ريحان بيكون الأكل تحفة. العروض كمان
+                        ممتازة وتوفر كتير. أنصح بيها الكل!"</p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center font-bold text-blue-600">
+                            ن</div>
+                        <div>
+                            <h4 class="font-bold">نورا حسن</h4>
+                            <p class="text-gray-400 text-sm">طلخا</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-md hover:shadow-xl transition">
+                    <div class="flex text-yellow-400 text-lg mb-4">⭐⭐⭐⭐⭐</div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">"بيتزا ريحان بقت المكان المفضل للعيلة كلها. الأولاد
+                        بيحبوها جداً والأسعار معقولة ومناسبة."</p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center font-bold text-green-600">
+                            م</div>
+                        <div>
+                            <h4 class="font-bold">محمود السيد</h4>
+                            <p class="text-gray-400 text-sm">ميت غمر</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+            <div class="text-center mb-12">
+                <h2 class="section-title text-4xl font-black text-gray-900 mb-4">📞 اتصل بنا</h2>
+                <p class="text-gray-500 text-lg mt-6">نحب نسمع منك! تواصل معانا في أي وقت</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <div class="space-y-6">
+                        <a href="tel:01557699661"
+                            class="flex items-center gap-4 bg-gray-50 rounded-2xl p-5 hover:bg-red-50 transition group">
+                            <div
+                                class="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center text-red-600 text-xl group-hover:bg-red-600 group-hover:text-white transition">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">الخط الساخن 1</h4>
+                                <p class="text-gray-500 text-lg" dir="ltr">01557699661</p>
+                            </div>
+                        </a>
+                        <a href="tel:01274904000"
+                            class="flex items-center gap-4 bg-gray-50 rounded-2xl p-5 hover:bg-red-50 transition group">
+                            <div
+                                class="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center text-red-600 text-xl group-hover:bg-red-600 group-hover:text-white transition">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">الخط الساخن 2</h4>
+                                <p class="text-gray-500 text-lg" dir="ltr">01274904000</p>
+                            </div>
+                        </a>
+                        <a href="tel:01153932902"
+                            class="flex items-center gap-4 bg-gray-50 rounded-2xl p-5 hover:bg-red-50 transition group">
+                            <div
+                                class="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center text-red-600 text-xl group-hover:bg-red-600 group-hover:text-white transition">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">الخط الساخن 3</h4>
+                                <p class="text-gray-500 text-lg" dir="ltr">01153932902</p>
+                            </div>
+                        </a>
+                        <a href="https://www.facebook.com/Raihan.Pizza/" target="_blank"
+                            class="flex items-center gap-4 bg-gray-50 rounded-2xl p-5 hover:bg-blue-50 transition group">
+                            <div
+                                class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-xl group-hover:bg-blue-600 group-hover:text-white transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">فيسبوك</h4>
+                                <p class="text-gray-500">Raihan.Pizza</p>
+                            </div>
+                        </a>
+                        <div class="flex items-center gap-4 bg-gray-50 rounded-2xl p-5">
+                            <div
+                                class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xl">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">مواعيد العمل</h4>
+                                <p class="text-gray-500">يومياً من 11 صباحاً - 2 صباحاً</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 rounded-3xl p-8">
+                    <h3 class="text-2xl font-bold mb-6">ابعتلنا رسالة</h3>
+                    <form onsubmit="submitContact(event)">
+                        <div class="space-y-4">
+                            <input type="text" placeholder="الاسم" class="form-input" required>
+                            <input type="tel" placeholder="رقم التليفون" class="form-input" required>
+                            <textarea placeholder="رسالتك..." rows="4" class="form-input resize-none"
+                                required></textarea>
+                            <button type="submit"
+                                class="w-full bg-red-600 hover:bg-red-700 text-white py-4 rounded-xl font-bold text-lg transition">
+                                <i class="fas fa-paper-plane ml-2"></i>إرسال
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-20">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl">🍕</span>
+                        <h3 class="font-black text-xl">بيتزا ريحان</h3>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">أشهى بيتزا في المنصورة. اطلب الآن واستمتع بأحلى طعم!</p>
+                    <div class="flex gap-4 mt-6">
+                        <a href="https://www.facebook.com/Raihan.Pizza/" target="_blank"
+                            class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center hover:bg-pink-700 transition"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/201557699661" target="_blank"
+                            class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center hover:bg-green-700 transition"><i
+                                class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-4 text-yellow-400">روابط سريعة</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition">الرئيسية</a></li>
+                        <li><a href="#menu" class="hover:text-white transition">المنيو</a></li>
+                        <li><a href="#offers" class="hover:text-white transition">العروض</a></li>
+                        <li><a href="#about" class="hover:text-white transition">عن ريحان</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-4 text-yellow-400">الأقسام</h3>
+                    <ul class="space-y-3 text-gray-400" id="footer-cats"></ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-4 text-yellow-400">تواصل معنا</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><i class="fas fa-phone ml-2 text-red-400"></i> <span dir="ltr">01557699661</span></li>
+                        <li><i class="fas fa-phone ml-2 text-red-400"></i> <span dir="ltr">01274904000</span></li>
+                        <li><i class="fas fa-phone ml-2 text-red-400"></i> <span dir="ltr">01153932902</span></li>
+                        <li><i class="fas fa-map-marker-alt ml-2 text-red-400"></i>المنصورة - الدقهلية</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500">
+                <p>© 2024 بيتزا ريحان. جميع الحقوق محفوظة ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="p-6 border-b flex items-center justify-between bg-red-600 text-white">
+            <h3 class="text-xl font-bold"><i class="fas fa-shopping-cart ml-2"></i>سلة المشتريات</h3>
+            <button onclick="toggleCart()" class="text-2xl hover:text-yellow-400 transition"><i
+                    class="fas fa-times"></i></button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-4" id="cart-items">
+            <div class="text-center py-16 text-gray-400" id="cart-empty">
+                <i class="fas fa-shopping-basket text-5xl mb-4 block"></i>
+                <p class="text-lg font-semibold">السلة فارغة</p>
+                <p class="text-sm">أضف منتجات من المنيو</p>
+            </div>
+        </div>
+        <div class="p-6 border-t bg-gray-50" id="cart-footer" style="display:none;">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-lg font-bold">المجموع:</span>
+                <span class="text-2xl font-black text-red-600" id="cart-total">0 ج</span>
+            </div>
+            <button onclick="openCheckout()"
+                class="w-full bg-red-600 hover:bg-red-700 text-white py-4 rounded-xl font-bold text-lg transition mb-3">
+                <i class="fas fa-check-circle ml-2"></i>إتمام الطلب
+            </button>
+            <button onclick="clearCart()"
+                class="w-full bg-gray-200 hover:bg-gray-300 text-gray-700 py-3 rounded-xl font-semibold transition">
+                <i class="fas fa-trash ml-2"></i>تفريغ السلة
+            </button>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-content p-8">
+            <button onclick="closeAuthModal()"
+                class="absolute top-4 left-4 text-gray-400 hover:text-gray-700 text-2xl"><i
+                    class="fas fa-times"></i></button>
+            <div class="text-center mb-8">
+                <div class="text-5xl mb-3">🍕</div>
+                <h2 class="text-2xl font-black text-gray-900" id="auth-title">تسجيل الدخول</h2>
+            </div>
+            <!-- Login Form -->
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">البريد الإلكتروني أو رقم
+                            التليفون</label>
+                        <input type="text" id="login-email" class="form-input" placeholder="example@email.com" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">كلمة المرور</label>
+                        <div class="relative">
+                            <input type="password" id="login-pass" class="form-input" placeholder="••••••••" required>
+                            <button type="button" onclick="togglePass('login-pass')"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><i
+                                    class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-red-600 hover:bg-red-700 text-white py-4 rounded-xl font-bold text-lg transition">تسجيل
+                        الدخول</button>
+                    <p class="text-center text-gray-500">مش عندك حساب؟ <button type="button"
+                            onclick="switchAuth('register')" class="text-red-600 font-bold hover:underline">سجل
+                            دلوقتي</button></p>
+                </div>
+            </form>
+            <!-- Register Form -->
+            <form id="register-form" class="hidden" onsubmit="handleRegister(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">الاسم بالكامل</label>
+                        <input type="text" id="reg-name" class="form-input" placeholder="محمد أحمد" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">البريد الإلكتروني</label>
+                        <input type="email" id="reg-email" class="form-input" placeholder="example@email.com" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">رقم التليفون</label>
+                        <input type="tel" id="reg-phone" class="form-input" placeholder="01xxxxxxxxx" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">العنوان</label>
+                        <input type="text" id="reg-address" class="form-input" placeholder="المنصورة - شارع..."
+                            required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">كلمة المرور</label>
+                        <div class="relative">
+                            <input type="password" id="reg-pass" class="form-input" placeholder="6 أحرف على الأقل"
+                                required minlength="6">
+                            <button type="button" onclick="togglePass('reg-pass')"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><i
+                                    class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">تأكيد كلمة المرور</label>
+                        <input type="password" id="reg-pass2" class="form-input" placeholder="أعد كتابة كلمة المرور"
+                            required>
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-red-600 hover:bg-red-700 text-white py-4 rounded-xl font-bold text-lg transition">إنشاء
+                        حساب</button>
+                    <p class="text-center text-gray-500">عندك حساب؟ <button type="button" onclick="switchAuth('login')"
+                            class="text-red-600 font-bold hover:underline">سجل دخول</button></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal-content overflow-hidden" id="product-modal-content"></div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-content p-8" style="max-width:550px;">
+            <button onclick="closeCheckout()"
+                class="absolute top-4 left-4 text-gray-400 hover:text-gray-700 text-2xl"><i
+                    class="fas fa-times"></i></button>
+            <div id="checkout-form-section">
+                <h2 class="text-2xl font-black text-gray-900 mb-6 text-center"><i
+                        class="fas fa-clipboard-list ml-2 text-red-600"></i>إتمام الطلب</h2>
+                <form onsubmit="placeOrder(event)" id="checkout-form">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">الاسم *</label>
+                            <input type="text" id="order-name" class="form-input" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">رقم التليفون *</label>
+                            <input type="tel" id="order-phone" class="form-input" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">العنوان بالتفصيل *</label>
+                            <textarea id="order-address" class="form-input resize-none" rows="2" required></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">ملاحظات (اختياري)</label>
+                            <textarea id="order-notes" class="form-input resize-none" rows="2"
+                                placeholder="مثلاً: بدون بصل، زيادة جبنة..."></textarea>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-4">
+                            <h4 class="font-bold mb-2">ملخص الطلب:</h4>
+                            <div id="checkout-summary"></div>
+                            <div class="border-t mt-3 pt-3 flex justify-between font-black text-lg">
+                                <span>الإجمالي:</span>
+                                <span class="text-red-600" id="checkout-total"></span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" id="whatsapp-copy" class="w-5 h-5 accent-green-600">
+                            <label for="whatsapp-copy" class="font-semibold text-green-700"><i
+                                    class="fab fa-whatsapp ml-1"></i>إرسال نسخة على واتساب</label>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-xl font-bold text-lg transition">
+                            <i class="fas fa-check ml-2"></i>تأكيد الطلب
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <!-- Order Success -->
+            <div id="order-success" class="hidden text-center py-8">
+                <div class="checkmark text-7xl mb-4">✅</div>
+                <h2 class="text-3xl font-black text-green-600 mb-3">تم الطلب بنجاح!</h2>
+                <p class="text-gray-600 text-lg mb-2">رقم الطلب: <span class="font-bold text-red-600"
+                        id="order-number"></span></p>
+                <p class="text-gray-500 mb-6">هنتواصل معاك في أقرب وقت لتأكيد الطلب</p>
+                <div class="flex gap-3 justify-center flex-wrap">
+                    <button onclick="closeCheckout()"
+                        class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-xl font-bold transition">
+                        <i class="fas fa-home ml-2"></i>العودة للرئيسية
+                    </button>
+                    <a id="whatsapp-order-link" href="#" target="_blank"
+                        class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl font-bold transition hidden">
+                        <i class="fab fa-whatsapp ml-2"></i>إرسال واتساب
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Orders Modal -->
+    <div class="modal-overlay" id="orders-modal">
+        <div class="modal-content p-8" style="max-width: 600px;">
+            <button onclick="closeOrdersModal()"
+                class="absolute top-4 left-4 text-gray-400 hover:text-gray-700 text-2xl"><i
+                    class="fas fa-times"></i></button>
+            <h2 class="text-2xl font-black text-gray-900 mb-6 text-center"><i
+                    class="fas fa-receipt ml-2 text-red-600"></i>طلباتي</h2>
+            <div id="my-orders-list"></div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/201557699661" target="_blank" class="whatsapp-float" title="تواصل معنا واتساب">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0})">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ==========================================
+        // DATA - Products
+        // ==========================================
+        const products = [
+            // بيتزا كلاسيك
+            { id: 1, name: 'بيتزا مارجريتا', desc: 'صوص طماطم، جبنة موتزاريلا، ريحان طازج', category: 'بيتزا كلاسيك', prices: { small: 45, medium: 75, large: 110 }, img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=500&q=80', badge: 'الأكثر طلباً', rating: 4.9 },
+            { id: 2, name: 'بيتزا بيبروني', desc: 'صوص طماطم، جبنة موتزاريلا، شرائح بيبروني', category: 'بيتزا كلاسيك', prices: { small: 55, medium: 90, large: 130 }, img: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=500&q=80', rating: 4.8 },
+            { id: 3, name: 'بيتزا سوبر سوبريم', desc: 'لحم مفروم، فلفل، زيتون، بصل، مشروم، جبنة', category: 'بيتزا كلاسيك', prices: { small: 65, medium: 100, large: 145 }, img: 'https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?w=500&q=80', badge: 'جديد', rating: 4.7 },
+            { id: 4, name: 'بيتزا فور سيزون', desc: '4 أنواع مختلفة في بيتزا واحدة', category: 'بيتزا كلاسيك', prices: { small: 60, medium: 95, large: 140 }, img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=80', rating: 4.6 },
+            { id: 5, name: 'بيتزا BBQ تشيكن', desc: 'دجاج مشوي، صوص باربكيو، بصل، جبنة', category: 'بيتزا كلاسيك', prices: { small: 60, medium: 95, large: 140 }, img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&q=80', rating: 4.8 },
+            { id: 6, name: 'بيتزا فيجيتاريان', desc: 'فلفل ألوان، زيتون، طماطم، بصل، مشروم', category: 'بيتزا كلاسيك', prices: { small: 50, medium: 80, large: 120 }, img: 'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=500&q=80', rating: 4.5 },
+
+            // بيتزا سبيشيال
+            { id: 7, name: 'بيتزا ريحان سبيشيال', desc: 'خلطة ريحان الخاصة - لحم، فراخ، بيبروني، جبن مشكل', category: 'بيتزا سبيشيال', prices: { small: 75, medium: 115, large: 165 }, img: 'https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=500&q=80', badge: '⭐ اختيار الشيف', rating: 5.0 },
+            { id: 8, name: 'بيتزا ميكس جبن', desc: '4 أنواع جبن مع صوص كريمي', category: 'بيتزا سبيشيال', prices: { small: 65, medium: 100, large: 150 }, img: 'https://images.unsplash.com/photo-1588315029754-2dd089d39a1a?w=500&q=80', rating: 4.7 },
+            { id: 9, name: 'بيتزا سي فود', desc: 'جمبري، كاليماري، سمك، صوص كريمي', category: 'بيتزا سبيشيال', prices: { small: 80, medium: 125, large: 180 }, img: 'https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?w=500&q=80', badge: 'مميز', rating: 4.9 },
+            { id: 10, name: 'بيتزا رانش تشيكن', desc: 'دجاج مشوي، صوص رانش، بصل مكرمل، جبنة', category: 'بيتزا سبيشيال', prices: { small: 65, medium: 105, large: 155 }, img: 'https://images.unsplash.com/photo-1604382355076-af4b0eb60143?w=500&q=80', rating: 4.6 },
+            { id: 11, name: 'بيتزا ميت لافرز', desc: 'لحم مفروم، بيبروني، سوسيس، بيكون، جبنة', category: 'بيتزا سبيشيال', prices: { small: 70, medium: 110, large: 160 }, img: 'https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=500&q=80', rating: 4.8 },
+
+            // مشويات وساندوتشات
+            { id: 12, name: 'ساندوتش شاورما فراخ', desc: 'شاورما فراخ طازجة مع طحينة وخضار', category: 'ساندوتشات', prices: { small: 45, medium: 65 }, img: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=500&q=80', rating: 4.7 },
+            { id: 13, name: 'ساندوتش شاورما لحمة', desc: 'شاورما لحمة مع صوص خاص وخضار', category: 'ساندوتشات', prices: { small: 55, medium: 75 }, img: 'https://images.unsplash.com/photo-1561651188-d207bbec4ec3?w=500&q=80', rating: 4.6 },
+            { id: 14, name: 'ساندوتش كريسبي تشيكن', desc: 'قطع دجاج مقرمش مع صوص وسلطة', category: 'ساندوتشات', prices: { small: 50, medium: 70 }, img: 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=500&q=80', rating: 4.5 },
+            { id: 15, name: 'ساندوتش زنجر', desc: 'فيليه دجاج مقرمش مع صوص سبايسي', category: 'ساندوتشات', prices: { small: 55, medium: 75 }, img: 'https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=500&q=80', rating: 4.7 },
+            { id: 16, name: 'ساندوتش برجر لحمة', desc: 'لحم بقري 100% مع جبنة وصوص خاص', category: 'ساندوتشات', prices: { small: 60, medium: 85 }, img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80', badge: 'بيست سيلر', rating: 4.8 },
+
+            // باستا
+            { id: 17, name: 'باستا ألفريدو', desc: 'باستا بصوص الكريمة والجبنة البارميزان', category: 'باستا', prices: { small: 55, medium: 85 }, img: 'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=500&q=80', rating: 4.5 },
+            { id: 18, name: 'باستا بولونيز', desc: 'باستا بصوص اللحم المفروم والطماطم', category: 'باستا', prices: { small: 60, medium: 90 }, img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=500&q=80', rating: 4.6 },
+            { id: 19, name: 'باستا أرابياتا', desc: 'باستا بصوص الطماطم الحار', category: 'باستا', prices: { small: 50, medium: 75 }, img: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=500&q=80', rating: 4.4 },
+            { id: 20, name: 'باستا بالفراخ', desc: 'باستا كريمي مع قطع الدجاج المشوي', category: 'باستا', prices: { small: 65, medium: 95 }, img: 'https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=500&q=80', badge: 'شهي', rating: 4.7 },
+
+            // سلطات ومقبلات
+            { id: 21, name: 'سلطة سيزر', desc: 'خس، جبنة بارميزان، خبز محمص، صوص سيزر', category: 'سلطات ومقبلات', prices: { small: 35, medium: 55 }, img: 'https://images.unsplash.com/photo-1546793665-c74683f339c1?w=500&q=80', rating: 4.5 },
+            { id: 22, name: 'سلطة يونانية', desc: 'طماطم، خيار، زيتون، جبنة فيتا', category: 'سلطات ومقبلات', prices: { small: 30, medium: 50 }, img: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500&q=80', rating: 4.4 },
+            { id: 23, name: 'أصابع موتزاريلا', desc: 'أصابع جبنة موتزاريلا مقرمشة', category: 'سلطات ومقبلات', prices: { small: 40, medium: 65 }, img: 'https://images.unsplash.com/photo-1531749668029-2db88e4276c7?w=500&q=80', badge: 'محبوب', rating: 4.8 },
+            { id: 24, name: 'بطاطس محمرة', desc: 'بطاطس مقرمشة مع صوص الجبنة', category: 'سلطات ومقبلات', prices: { small: 25, medium: 40 }, img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500&q=80', rating: 4.6 },
+            { id: 25, name: 'حلقات بصل', desc: 'حلقات بصل مقرمشة', category: 'سلطات ومقبلات', prices: { small: 30, medium: 45 }, img: 'https://images.unsplash.com/photo-1639024471283-03518883512d?w=500&q=80', rating: 4.3 },
+
+            // مشروبات
+            { id: 26, name: 'بيبسي', desc: 'بيبسي بارد', category: 'مشروبات', prices: { small: 15, medium: 20, large: 30 }, img: 'https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=500&q=80', rating: 4.5 },
+            { id: 27, name: 'ميرندا', desc: 'ميرندا برتقال', category: 'مشروبات', prices: { small: 15, medium: 20, large: 30 }, img: 'https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=500&q=80', rating: 4.4 },
+            { id: 28, name: 'سفن أب', desc: 'سفن أب منعش', category: 'مشروبات', prices: { small: 15, medium: 20, large: 30 }, img: 'https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?w=500&q=80', rating: 4.3 },
+            { id: 29, name: 'عصير مانجو', desc: 'عصير مانجو طبيعي', category: 'مشروبات', prices: { small: 20, medium: 30 }, img: 'https://images.unsplash.com/photo-1546173159-315724a31696?w=500&q=80', rating: 4.7 },
+            { id: 30, name: 'مياه معدنية', desc: 'مياه معدنية نقية', category: 'مشروبات', prices: { small: 10, medium: 15 }, img: 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=500&q=80', rating: 4.0 },
+
+            // حلويات
+            { id: 31, name: 'كنافة نوتيلا', desc: 'كنافة مقرمشة مع نوتيلا وفستق', category: 'حلويات', prices: { small: 40, medium: 65 }, img: 'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=500&q=80', badge: '🔥 هوت', rating: 4.9 },
+            { id: 32, name: 'تشيز كيك', desc: 'تشيز كيك مع صوص توت', category: 'حلويات', prices: { small: 45, medium: 70 }, img: 'https://images.unsplash.com/photo-1567171466295-4afa63d45416?w=500&q=80', rating: 4.7 },
+            { id: 33, name: 'بان كيك شوكولاتة', desc: 'بان كيك مع شوكولاتة وآيس كريم', category: 'حلويات', prices: { small: 40, medium: 60 }, img: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500&q=80', rating: 4.6 },
+            { id: 34, name: 'بيتزا نوتيلا', desc: 'عجينة بيتزا مع نوتيلا وفواكه', category: 'حلويات', prices: { small: 50, medium: 80 }, img: 'https://images.unsplash.com/photo-1481391032119-d89fee407e44?w=500&q=80', badge: 'جديد', rating: 4.8 },
+        ];
+
+        const categories = [...new Set(products.map(p => p.category))];
+        const categoryIcons = {
+            'بيتزا كلاسيك': '🍕', 'بيتزا سبيشيال': '⭐', 'ساندوتشات': '🥪',
+            'باستا': '🍝', 'سلطات ومقبلات': '🥗', 'مشروبات': '🥤', 'حلويات': '🍰'
+        };
+        const sizeLabels = { small: 'صغير', medium: 'وسط', large: 'كبير' };
+
+        // ==========================================
+        // STATE
+        // ==========================================
+        let cart = JSON.parse(localStorage.getItem('raihanCart') || '[]');
+        let currentUser = JSON.parse(localStorage.getItem('raihanUser') || 'null');
+        let orders = JSON.parse(localStorage.getItem('raihanOrders') || '[]');
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCategoryTabs();
+            renderMenuSections();
+            updateCartUI();
+            updateAuthUI();
+            renderFooterCats();
+
+            // Navbar scroll
+            window.addEventListener('scroll', () => {
+                const navbar = document.getElementById('navbar');
+                const scrollTop = document.getElementById('scroll-top');
+                if (window.scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+                if (window.scrollY > 400) {
+                    scrollTop.classList.add('show');
+                } else {
+                    scrollTop.classList.remove('show');
+                }
+            });
+        });
+
+        // ==========================================
+        // RENDER FUNCTIONS
+        // ==========================================
+        function renderCategoryTabs() {
+            const tabs = document.getElementById('category-tabs');
+            tabs.innerHTML = categories.map((cat, i) =>
+                `<button class="cat-tab px-5 py-3 rounded-full font-bold text-sm bg-white shadow-md ${i === 0 ? 'active' : ''}" onclick="scrollToCat('${cat}', this)">
+            ${categoryIcons[cat] || '📦'} ${cat}
+        </button>`
+            ).join('');
+        }
+
+        function renderMenuSections() {
+            const container = document.getElementById('menu-sections');
+            container.innerHTML = categories.map(cat => {
+                const catProducts = products.filter(p => p.category === cat);
+                const sliderId = 'slider-' + cat.replace(/\s/g, '-');
+                return `
+        <div class="mb-16" id="cat-${cat.replace(/\s/g, '-')}">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-black text-gray-900">${categoryIcons[cat] || ''} ${cat}</h3>
+                <div class="flex gap-2">
+                    <button class="slider-btn next" onclick="slideCategory('${sliderId}', 'next')"><i class="fas fa-chevron-right"></i></button>
+                    <button class="slider-btn prev" onclick="slideCategory('${sliderId}', 'prev')"><i class="fas fa-chevron-left"></i></button>
+                </div>
+            </div>
+            <div class="slider-container">
+                <div class="slider-track" id="${sliderId}" data-pos="0">
+                    ${catProducts.map(p => renderProductCard(p)).join('')}
+                </div>
+            </div>
+        </div>`;
+            }).join('');
+        }
+
+        function renderProductCard(p) {
+            const firstPrice = p.prices.small || p.prices.medium || p.prices.large;
+            return `
+    <div class="slider-card">
+        <div class="product-card bg-white rounded-2xl overflow-hidden shadow-md cursor-pointer" onclick="openProductModal(${p.id})">
+            <div class="card-img relative h-48 overflow-hidden">
+                <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover transition-transform duration-500" loading="lazy">
+                ${p.badge ? `<span class="absolute top-3 right-3 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">${p.badge}</span>` : ''}
+                <div class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm text-yellow-600 text-xs font-bold px-2 py-1 rounded-full">⭐ ${p.rating}</div>
+            </div>
+            <div class="p-5">
+                <h4 class="font-bold text-lg mb-1 text-gray-900">${p.name}</h4>
+                <p class="text-gray-500 text-sm mb-3 line-clamp-2">${p.desc}</p>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-red-600 font-black text-xl">${firstPrice} ج</span>
+                        <span class="text-gray-400 text-xs mr-1">يبدأ من</span>
+                    </div>
+                    <button onclick="event.stopPropagation();quickAdd(${p.id})" class="bg-red-600 hover:bg-red-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition shadow-md" title="إضافة للسلة">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>`;
+        }
+
+        function renderFooterCats() {
+            document.getElementById('footer-cats').innerHTML = categories.map(cat =>
+                `<li><a href="#cat-${cat.replace(/\s/g, '-')}" class="hover:text-white transition">${categoryIcons[cat]} ${cat}</a></li>`
+            ).join('');
+        }
+
+        // ==========================================
+        // SLIDER FUNCTIONALITY
+        // ==========================================
+        function slideCategory(sliderId, direction) {
+            const track = document.getElementById(sliderId);
+            if (!track) return;
+            const cards = track.querySelectorAll('.slider-card');
+            if (cards.length === 0) return;
+            const cardWidth = cards[0].offsetWidth + 24; // card + gap
+            let pos = parseInt(track.dataset.pos) || 0;
+            const maxScroll = (cards.length * cardWidth) - track.parentElement.offsetWidth;
+
+            if (direction === 'prev') {
+                pos = Math.min(pos + cardWidth, 0);
+            } else {
+                pos = Math.max(pos - cardWidth, -maxScroll);
+            }
+            track.dataset.pos = pos;
+            track.style.transform = `translateX(${-pos}px)`;
+        }
+
+        function scrollToCat(cat, btn) {
+            document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            const el = document.getElementById('cat-' + cat.replace(/\s/g, '-'));
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ==========================================
+        // PRODUCT MODAL
+        // ==========================================
+        function openProductModal(id) {
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+            const sizes = Object.keys(p.prices);
+            const modal = document.getElementById('product-modal');
+            document.getElementById('product-modal-content').innerHTML = `
+        <div class="relative">
+            <img src="${p.img}" alt="${p.name}" class="w-full h-64 object-cover">
+            <button onclick="closeProductModal()" class="absolute top-4 left-4 bg-white/90 w-9 h-9 rounded-full flex items-center justify-center text-gray-700 hover:bg-white transition shadow"><i class="fas fa-times"></i></button>
+            ${p.badge ? `<span class="absolute top-4 right-4 bg-red-600 text-white text-sm font-bold px-4 py-1 rounded-full">${p.badge}</span>` : ''}
+        </div>
+        <div class="p-6">
+            <div class="flex items-start justify-between mb-3">
+                <h2 class="text-2xl font-black text-gray-900">${p.name}</h2>
+                <span class="text-yellow-500 font-bold">⭐ ${p.rating}</span>
+            </div>
+            <p class="text-gray-500 mb-5">${p.desc}</p>
+            
+            <h4 class="font-bold mb-3">اختر الحجم:</h4>
+            <div class="flex gap-3 mb-5" id="size-options">
+                ${sizes.map((s, i) => `
+                    <button onclick="selectSize(this, '${s}', ${p.prices[s]})" class="size-btn flex-1 border-2 ${i === 0 ? 'border-red-600 bg-red-50 text-red-600' : 'border-gray-200 text-gray-600'} rounded-xl py-3 px-4 text-center font-bold transition hover:border-red-600" data-size="${s}">
+                        <div class="text-sm">${sizeLabels[s]}</div>
+                        <div class="text-lg font-black">${p.prices[s]} ج</div>
+                    </button>
+                `).join('')}
+            </div>
+
+            <h4 class="font-bold mb-3">إضافات:</h4>
+            <div class="space-y-2 mb-5">
+                <label class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl cursor-pointer hover:bg-gray-100 transition">
+                    <input type="checkbox" class="extra-check w-5 h-5 accent-red-600" data-name="جبنة إضافية" data-price="10">
+                    <span class="flex-1 font-semibold">جبنة إضافية</span>
+                    <span class="text-red-600 font-bold">+10 ج</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl cursor-pointer hover:bg-gray-100 transition">
+                    <input type="checkbox" class="extra-check w-5 h-5 accent-red-600" data-name="زيتون إضافي" data-price="5">
+                    <span class="flex-1 font-semibold">زيتون إضافي</span>
+                    <span class="text-red-600 font-bold">+5 ج</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl cursor-pointer hover:bg-gray-100 transition">
+                    <input type="checkbox" class="extra-check w-5 h-5 accent-red-600" data-name="صوص إضافي" data-price="5">
+                    <span class="flex-1 font-semibold">صوص إضافي</span>
+                    <span class="text-red-600 font-bold">+5 ج</span>
+                </label>
+            </div>
+
+            <div class="flex items-center gap-4 mb-5">
+                <span class="font-bold">الكمية:</span>
+                <div class="flex items-center gap-3">
+                    <button class="qty-btn" onclick="changeModalQty(-1)">−</button>
+                    <span class="text-xl font-black w-8 text-center" id="modal-qty">1</span>
+                    <button class="qty-btn" onclick="changeModalQty(1)">+</button>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-red-50 rounded-xl p-4 mb-5">
+                <span class="font-bold text-lg">الإجمالي:</span>
+                <span class="text-2xl font-black text-red-600" id="modal-total">${p.prices[sizes[0]]} ج</span>
+            </div>
+
+            <button onclick="addFromModal(${p.id})" class="w-full bg-red-600 hover:bg-red-700 text-white py-4 rounded-xl font-bold text-lg transition shadow-lg">
+                <i class="fas fa-cart-plus ml-2"></i>أضف للسلة
+            </button>
+        </div>
+    `;
+            // Store current selection
+            modal.dataset.productId = id;
+            modal.dataset.selectedSize = sizes[0];
+            modal.dataset.selectedPrice = p.prices[sizes[0]];
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function selectSize(btn, size, price) {
+            document.querySelectorAll('.size-btn').forEach(b => {
+                b.classList.remove('border-red-600', 'bg-red-50', 'text-red-600');
+                b.classList.add('border-gray-200', 'text-gray-600');
+            });
+            btn.classList.add('border-red-600', 'bg-red-50', 'text-red-600');
+            btn.classList.remove('border-gray-200', 'text-gray-600');
+            const modal = document.getElementById('product-modal');
+            modal.dataset.selectedSize = size;
+            modal.dataset.selectedPrice = price;
+            updateModalTotal();
+        }
+
+        function changeModalQty(delta) {
+            const el = document.getElementById('modal-qty');
+            let qty = parseInt(el.textContent) + delta;
+            if (qty < 1) qty = 1;
+            if (qty > 20) qty = 20;
+            el.textContent = qty;
+            updateModalTotal();
+        }
+
+        function updateModalTotal() {
+            const modal = document.getElementById('product-modal');
+            let basePrice = parseInt(modal.dataset.selectedPrice);
+            let extras = 0;
+            document.querySelectorAll('.extra-check:checked').forEach(cb => {
+                extras += parseInt(cb.dataset.price);
+            });
+            const qty = parseInt(document.getElementById('modal-qty').textContent);
+            document.getElementById('modal-total').textContent = ((basePrice + extras) * qty) + ' ج';
+        }
+
+        // Listen for extra checkbox changes
+        document.addEventListener('change', (e) => {
+            if (e.target.classList.contains('extra-check')) updateModalTotal();
+        });
+
+        function addFromModal(productId) {
+            const modal = document.getElementById('product-modal');
+            const p = products.find(x => x.id === productId);
+            const size = modal.dataset.selectedSize;
+            const price = parseInt(modal.dataset.selectedPrice);
+            const qty = parseInt(document.getElementById('modal-qty').textContent);
+            const extras = [];
+            let extrasTotal = 0;
+            document.querySelectorAll('.extra-check:checked').forEach(cb => {
+                extras.push(cb.dataset.name);
+                extrasTotal += parseInt(cb.dataset.price);
+            });
+
+            const cartItem = {
+                id: Date.now(),
+                productId: p.id,
+                name: p.name,
+                size: sizeLabels[size],
+                price: price + extrasTotal,
+                qty: qty,
+                extras: extras,
+                img: p.img
+            };
+            cart.push(cartItem);
+            saveCart();
+            updateCartUI();
+            closeProductModal();
+            showToast(`تم إضافة ${p.name} للسلة ✅`);
+        }
+
+        function quickAdd(productId) {
+            const p = products.find(x => x.id === productId);
+            const size = Object.keys(p.prices)[0];
+            const cartItem = {
+                id: Date.now(),
+                productId: p.id,
+                name: p.name,
+                size: sizeLabels[size],
+                price: p.prices[size],
+                qty: 1,
+                extras: [],
+                img: p.img
+            };
+            cart.push(cartItem);
+            saveCart();
+            updateCartUI();
+            showToast(`تم إضافة ${p.name} للسلة ✅`);
+        }
+
+        function addOfferToCart(name, price) {
+            cart.push({
+                id: Date.now(),
+                productId: 0,
+                name: name,
+                size: 'عرض',
+                price: price,
+                qty: 1,
+                extras: [],
+                img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=300&q=80'
+            });
+            saveCart();
+            updateCartUI();
+            showToast(`تم إضافة ${name} للسلة 🎉`);
+        }
+
+        // ==========================================
+        // CART FUNCTIONS
+        // ==========================================
+        function saveCart() {
+            localStorage.setItem('raihanCart', JSON.stringify(cart));
+        }
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+            if (totalItems > 0) {
+                countEl.textContent = totalItems;
+                countEl.classList.remove('hidden');
+            } else {
+                countEl.classList.add('hidden');
+            }
+            renderCartItems();
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items');
+            const emptyEl = document.getElementById('cart-empty');
+            const footerEl = document.getElementById('cart-footer');
+
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center py-16 text-gray-400">
+            <i class="fas fa-shopping-basket text-5xl mb-4 block"></i>
+            <p class="text-lg font-semibold">السلة فارغة</p>
+            <p class="text-sm">أضف منتجات من المنيو</p>
+        </div>`;
+                footerEl.style.display = 'none';
+                return;
+            }
+
+            footerEl.style.display = 'block';
+            let html = '';
+            cart.forEach(item => {
+                html += `
+        <div class="flex gap-3 bg-gray-50 rounded-xl p-3 mb-3 items-start">
+            <img src="${item.img}" class="w-16 h-16 rounded-xl object-cover flex-shrink-0">
+            <div class="flex-1 min-w-0">
+                <h4 class="font-bold text-sm truncate">${item.name}</h4>
+                <p class="text-gray-500 text-xs">${item.size}${item.extras.length ? ' • ' + item.extras.join(', ') : ''}</p>
+                <div class="flex items-center justify-between mt-2">
+                    <div class="flex items-center gap-2">
+                        <button onclick="updateCartQty(${item.id}, -1)" class="qty-btn text-xs" style="width:26px;height:26px;">−</button>
+                        <span class="font-bold text-sm w-6 text-center">${item.qty}</span>
+                        <button onclick="updateCartQty(${item.id}, 1)" class="qty-btn text-xs" style="width:26px;height:26px;">+</button>
+                    </div>
+                    <span class="font-black text-red-600 text-sm">${item.price * item.qty} ج</span>
+                </div>
+            </div>
+            <button onclick="removeFromCart(${item.id})" class="text-gray-400 hover:text-red-600 transition flex-shrink-0 mt-1"><i class="fas fa-trash text-sm"></i></button>
+        </div>`;
+            });
+            container.innerHTML = html;
+
+            const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            document.getElementById('cart-total').textContent = total + ' ج';
+        }
+
+        function updateCartQty(itemId, delta) {
+            const item = cart.find(i => i.id === itemId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty < 1) {
+                cart = cart.filter(i => i.id !== itemId);
+            }
+            saveCart();
+            updateCartUI();
+        }
+
+        function removeFromCart(itemId) {
+            cart = cart.filter(i => i.id !== itemId);
+            saveCart();
+            updateCartUI();
+        }
+
+        function clearCart() {
+            if (confirm('هل تريد تفريغ السلة؟')) {
+                cart = [];
+                saveCart();
+                updateCartUI();
+            }
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-drawer').classList.toggle('open');
+            document.getElementById('cart-overlay').classList.toggle('show');
+            document.body.style.overflow = document.getElementById('cart-drawer').classList.contains('open') ? 'hidden' : '';
+        }
+
+        // ==========================================
+        // CHECKOUT
+        // ==========================================
+        function openCheckout() {
+            if (cart.length === 0) { showToast('السلة فارغة!'); return; }
+            toggleCart();
+
+            // Pre-fill user data
+            if (currentUser) {
+                document.getElementById('order-name').value = currentUser.name || '';
+                document.getElementById('order-phone').value = currentUser.phone || '';
+                document.getElementById('order-address').value = currentUser.address || '';
+            }
+
+            // Render summary
+            const summaryEl = document.getElementById('checkout-summary');
+            summaryEl.innerHTML = cart.map(i =>
+                `<div class="flex justify-between text-sm py-1">
+            <span>${i.name} (${i.size}) × ${i.qty}</span>
+            <span class="font-bold">${i.price * i.qty} ج</span>
+        </div>`
+            ).join('');
+
+            const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            document.getElementById('checkout-total').textContent = total + ' ج';
+
+            document.getElementById('checkout-form-section').classList.remove('hidden');
+            document.getElementById('order-success').classList.add('hidden');
+            document.getElementById('checkout-modal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkout-modal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function placeOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('order-name').value;
+            const phone = document.getElementById('order-phone').value;
+            const address = document.getElementById('order-address').value;
+            const notes = document.getElementById('order-notes').value;
+            const sendWhatsapp = document.getElementById('whatsapp-copy').checked;
+            const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const orderNum = 'RH-' + Date.now().toString().slice(-6);
+
+            const order = {
+                id: orderNum,
+                date: new Date().toLocaleString('ar-EG'),
+                name, phone, address, notes,
+                items: [...cart],
+                total,
+                status: 'قيد التحضير'
+            };
+
+            orders.push(order);
+            localStorage.setItem('raihanOrders', JSON.stringify(orders));
+
+            // Show success
+            document.getElementById('checkout-form-section').classList.add('hidden');
+            document.getElementById('order-success').classList.remove('hidden');
+            document.getElementById('order-number').textContent = orderNum;
+
+            // WhatsApp
+            if (sendWhatsapp) {
+                let msg = `🍕 *طلب جديد من بيتزا ريحان*\n`;
+                msg += `📋 رقم الطلب: ${orderNum}\n`;
+                msg += `👤 الاسم: ${name}\n`;
+                msg += `📱 التليفون: ${phone}\n`;
+                msg += `📍 العنوان: ${address}\n`;
+                msg += `─────────────\n`;
+                cart.forEach(i => {
+                    msg += `• ${i.name} (${i.size}) × ${i.qty} = ${i.price * i.qty} ج\n`;
+                });
+                msg += `─────────────\n`;
+                msg += `💰 *الإجمالي: ${total} ج*\n`;
+                if (notes) msg += `📝 ملاحظات: ${notes}\n`;
+
+                const waLink = `https://wa.me/201557699661?text=${encodeURIComponent(msg)}`;
+                const waBtn = document.getElementById('whatsapp-order-link');
+                waBtn.href = waLink;
+                waBtn.classList.remove('hidden');
+            }
+
+            // Clear cart
+            cart = [];
+            saveCart();
+            updateCartUI();
+        }
+
+        // ==========================================
+        // AUTH SYSTEM
+        // ==========================================
+        function openAuthModal() {
+            if (currentUser) {
+                // Show user menu
+                showUserMenu();
+                return;
+            }
+            switchAuth('login');
+            document.getElementById('auth-modal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function switchAuth(mode) {
+            if (mode === 'login') {
+                document.getElementById('login-form').classList.remove('hidden');
+                document.getElementById('register-form').classList.add('hidden');
+                document.getElementById('auth-title').textContent = 'تسجيل الدخول';
+            } else {
+                document.getElementById('login-form').classList.add('hidden');
+                document.getElementById('register-form').classList.remove('hidden');
+                document.getElementById('auth-title').textContent = 'إنشاء حساب جديد';
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-pass').value;
+
+            const users = JSON.parse(localStorage.getItem('raihanUsers') || '[]');
+            const user = users.find(u => (u.email === email || u.phone === email) && u.password === pass);
+
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('raihanUser', JSON.stringify(currentUser));
+                updateAuthUI();
+                closeAuthModal();
+                showToast(`أهلاً ${user.name}! 👋`);
+            } else {
+                showToast('بيانات غير صحيحة! ❌');
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const phone = document.getElementById('reg-phone').value;
+            const address = document.getElementById('reg-address').value;
+            const pass = document.getElementById('reg-pass').value;
+            const pass2 = document.getElementById('reg-pass2').value;
+
+            if (pass !== pass2) { showToast('كلمة المرور غير متطابقة! ❌'); return; }
+
+            const users = JSON.parse(localStorage.getItem('raihanUsers') || '[]');
+            if (users.find(u => u.email === email)) { showToast('البريد مسجل مسبقاً! ❌'); return; }
+
+            const user = { id: Date.now(), name, email, phone, address, password: pass };
+            users.push(user);
+            localStorage.setItem('raihanUsers', JSON.stringify(users));
+
+            currentUser = user;
+            localStorage.setItem('raihanUser', JSON.stringify(currentUser));
+            updateAuthUI();
+            closeAuthModal();
+            showToast(`مرحباً ${name}! تم إنشاء حسابك ✅`);
+        }
+
+        function updateAuthUI() {
+            const nameDisplay = document.getElementById('user-name-display');
+            const userBtn = document.getElementById('user-btn');
+            if (currentUser) {
+                nameDisplay.textContent = currentUser.name;
+                nameDisplay.classList.remove('hidden');
+                userBtn.innerHTML = '<i class="fas fa-user-check"></i>';
+                userBtn.title = 'حسابي';
+            } else {
+                nameDisplay.classList.add('hidden');
+                userBtn.innerHTML = '<i class="fas fa-user-circle"></i>';
+                userBtn.title = 'تسجيل الدخول';
+            }
+        }
+
+        function showUserMenu() {
+            const modal = document.getElementById('auth-modal');
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('register-form').classList.add('hidden');
+            document.getElementById('auth-title').textContent = `مرحباً ${currentUser.name}`;
+
+            // Create user menu content
+            const loginForm = document.getElementById('login-form');
+            const parent = loginForm.parentElement;
+
+            // Check if user-menu already exists
+            let userMenu = document.getElementById('user-menu');
+            if (!userMenu) {
+                userMenu = document.createElement('div');
+                userMenu.id = 'user-menu';
+                parent.appendChild(userMenu);
+            }
+            userMenu.classList.remove('hidden');
+            userMenu.innerHTML = `
+        <div class="space-y-3">
+            <div class="bg-gray-50 rounded-xl p-4">
+                <p class="text-sm text-gray-500">البريد: <span class="font-semibold text-gray-700">${currentUser.email}</span></p>
+                <p class="text-sm text-gray-500 mt-1">التليفون: <span class="font-semibold text-gray-700">${currentUser.phone}</span></p>
+                <p class="text-sm text-gray-500 mt-1">العنوان: <span class="font-semibold text-gray-700">${currentUser.address}</span></p>
+            </div>
+            <button onclick="viewMyOrders()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-bold transition">
+                <i class="fas fa-receipt ml-2"></i>طلباتي
+            </button>
+            <button onclick="logout()" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-700 py-3 rounded-xl font-bold transition">
+                <i class="fas fa-sign-out-alt ml-2"></i>تسجيل الخروج
+            </button>
+        </div>
+    `;
+
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('raihanUser');
+            updateAuthUI();
+            closeAuthModal();
+            // Hide user menu
+            const userMenu = document.getElementById('user-menu');
+            if (userMenu) userMenu.classList.add('hidden');
+            showToast('تم تسجيل الخروج 👋');
+        }
+
+        function viewMyOrders() {
+            closeAuthModal();
+            const userMenu = document.getElementById('user-menu');
+            if (userMenu) userMenu.classList.add('hidden');
+
+            const modal = document.getElementById('orders-modal');
+            const list = document.getElementById('my-orders-list');
+
+            const myOrders = orders.filter(o => o.phone === currentUser?.phone || o.name === currentUser?.name);
+
+            if (myOrders.length === 0) {
+                list.innerHTML = `<div class="text-center py-12 text-gray-400">
+            <i class="fas fa-receipt text-5xl mb-4 block"></i>
+            <p class="font-semibold">لا توجد طلبات بعد</p>
+        </div>`;
+            } else {
+                list.innerHTML = myOrders.reverse().map(o => `
+            <div class="bg-gray-50 rounded-xl p-4 mb-4">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="font-bold text-red-600">#${o.id}</span>
+                    <span class="text-xs bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full font-bold">${o.status}</span>
+                </div>
+                <p class="text-sm text-gray-500 mb-2"><i class="fas fa-calendar ml-1"></i>${o.date}</p>
+                <div class="text-sm space-y-1">
+                    ${o.items.map(i => `<div class="flex justify-between"><span>${i.name} × ${i.qty}</span><span class="font-bold">${i.price * i.qty} ج</span></div>`).join('')}
+                </div>
+                <div class="border-t mt-3 pt-3 flex justify-between font-black">
+                    <span>الإجمالي</span>
+                    <span class="text-red-600">${o.total} ج</span>
+                </div>
+            </div>
+        `).join('');
+            }
+
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOrdersModal() {
+            document.getElementById('orders-modal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // ==========================================
+        // UTILITIES
+        // ==========================================
+        function togglePass(inputId) {
+            const input = document.getElementById(inputId);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('open');
+            document.getElementById('mobile-overlay').classList.toggle('show');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function submitContact(e) {
+            e.preventDefault();
+            showToast('تم إرسال رسالتك بنجاح! سنتواصل معك قريباً ✅');
+            e.target.reset();
+        }
+
+        // Close modals on outside click
+        document.getElementById('product-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('product-modal')) closeProductModal();
+        });
+        document.getElementById('auth-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('auth-modal')) closeAuthModal();
+        });
+        document.getElementById('checkout-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('checkout-modal')) closeCheckout();
+        });
+        document.getElementById('orders-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('orders-modal')) closeOrdersModal();
+        });
+
+        // Keyboard ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProductModal();
+                closeAuthModal();
+                closeCheckout();
+                closeOrdersModal();
+                if (document.getElementById('cart-drawer').classList.contains('open')) toggleCart();
+            }
+        });
+    </script>
+</body>
+
+</html>
